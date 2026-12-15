@@ -4,6 +4,10 @@ const { checkDiscordUserExists, setDiscordUsers } = require("../../utils/databas
 const wait = require('node:timers/promises').setTimeout;
 const qr = require('qr-image');
 const fs = require('fs');
+const path = require('path');
+
+const PUBLIC_DIR = path.join(__dirname, '..', '..', 'public');
+if (!fs.existsSync(PUBLIC_DIR)) fs.mkdirSync(PUBLIC_DIR, { recursive: true });
 
 module.exports = {
 	data: new SlashCommandBuilder()
@@ -20,9 +24,13 @@ module.exports = {
 		const tinyurl = await getTinyUrl(deeplinkurl);
 		var qr_png = qr.image(deeplinkurl, { type: 'png' });
 		const pngname = `${interaction.user.id}qr_code.png`;
-		await qr_png.pipe(fs.createWriteStream("./public/" + pngname));
-		await wait(2_000);
-		const file = new AttachmentBuilder("./public/" + pngname);
+		const pngpath = path.join(PUBLIC_DIR, pngname);
+		await new Promise((resolve, reject) => {
+			const stream = qr_png.pipe(fs.createWriteStream(pngpath));
+			stream.on('finish', resolve);
+			stream.on('error', reject);
+		});
+		const file = new AttachmentBuilder(pngpath);
 		
 		await interaction.editReply({ embeds: [templateEmbed(pngname, tinyurl)], files: [file] });
 		setDiscordUsers(interaction.user.id);
