@@ -1,6 +1,7 @@
 node_modules
 .env
-src/processedChallenges.json
+utils/processedChallenges.json
+utils/discordUsers.json
 config.json
 public
 discordUsers.json

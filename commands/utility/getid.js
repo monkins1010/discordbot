@@ -1,4 +1,4 @@
-const { SlashCommandBuilder, EmbedBuilder, AttachmentBuilder  } = require('discord.js');
+const { SlashCommandBuilder, EmbedBuilder, AttachmentBuilder, MessageFlags } = require('discord.js');
 const { getdeeplink, getTinyUrl } = require("../../utils/getdeeplink.js")
 const { checkDiscordUserExists, setDiscordUsers } = require("../../utils/database.js")
 const wait = require('node:timers/promises').setTimeout;
@@ -16,10 +16,10 @@ module.exports = {
 	async execute(interaction) {
 
 		if (checkDiscordUserExists(interaction.user.id)) {
-			return await interaction.reply({ content: "You have already requested a ValuID.",  ephemeral: true });
+			return await interaction.reply({ content: "You have already requested a ValuID.",  flags: MessageFlags.Ephemeral });
 		}
 		
-		await interaction.deferReply({ ephemeral: true });
+		await interaction.deferReply({ flags: MessageFlags.Ephemeral });
 		const deeplinkurl = await getdeeplink();
 		const tinyurl = await getTinyUrl(deeplinkurl);
 		var qr_png = qr.image(deeplinkurl, { type: 'png' });
