@@ -9,25 +9,20 @@
   "author": "",
   "license": "MIT",
   "dependencies": {
-    "@bitgo/utxo-lib": "git+https://github.com/VerusCoin/BitGoJS.git#7c754d4a5920198d9fe6827d3e23bd5cf431f264",
-    "axios": "^1.6.7",
-    "body-parser": "^1.19.0",
-    "cookie-parser": "^1.4.5",
-    "cors": "^2.8.5",
-    "discord-interactions": "^3.2.0",
-    "discord.js": "^14.14.1",
-    "dotenv": "^16.4.1",
-    "express": "^4.17.1",
-    "express-session": "^1.17.1",
-    "express-ws": "^5.0.2",
-    "node-fetch": "^3.3.0",
+    "axios": "^1.22.0",
+    "discord.js": "^14.28.1",
+    "dotenv": "^18.0.10",
     "qr-image": "^3.2.0",
-    "uuid": "^9.0.0",
-    "verus-typescript-primitives": "https://github.com/VerusCoin/verus-typescript-primitives.git",
-    "verusd-rpc-ts-client": "git+https://github.com/VerusCoin/verusd-rpc-ts-client.git",
-    "verusid-ts-client": "git+https://github.com/VerusCoin/verusid-ts-client.git"
+    "verus-typescript-primitives": "git+https://github.com/VerusCoin/verus-typescript-primitives.git#a89f59a21f4735a9014a7a3a6c64b5d509b0d096",
+    "verusid-ts-client": "git+https://github.com/VerusCoin/verusid-ts-client.git#249b42de8da823318e8b20a4eaf515f9e8e3e68b"
   },
   "devDependencies": {
-    "eslint": "^8.56.0"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0"
+  },
+  "resolutions": {
+    "**/axios": "1.22.0",
+    "**/wif": "2.0.6"
   }
 }

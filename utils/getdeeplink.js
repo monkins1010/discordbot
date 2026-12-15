@@ -89,7 +89,7 @@ const getTinyUrl = async (deepLinkUrl) => {
       return response.data.data.tiny_url;
   } catch (error) {
       console.error(error);
-      throw new Error('Error creating TinyURL');
+      throw new Error('Error creating TinyURL', { cause: error });
   }
 };
 
